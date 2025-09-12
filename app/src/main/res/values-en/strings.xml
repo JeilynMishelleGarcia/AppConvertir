@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">La mejor app</string>
+    <string name="titulo">ARITHMETIC OPERATIONS</string>
+    <string name="texto_n1">NUMBER 1</string>
+    <string name="texto_n2">NUMBER 2</string>
+    <string name="mensajen1">TYPE VALUE 1</string>
+    <string name="mensajen2">TYPE VALUE 2</string>
+    <string name="texto_boton_sumar">ADD</string>
+    <string name="texto_boton_restar">SUBTRACT</string>
+    <string name="texto_multi">MULTIPLY</string>
+    <string name="boton_geometria">GEOMETRY</string>
+    <string name="boton_cadenas">STRINGS</string>
+    <string name="btn_vectores">VECTOR</string>
+    <string name="texto_x1">X1</string>
+    <string name="texto_y1">Y1</string>
+    <string name="numbersvector">Vector de numeros</string>
+</resources>

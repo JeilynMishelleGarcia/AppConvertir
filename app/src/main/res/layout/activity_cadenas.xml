@@ -1,0 +1,23 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:padding="16dp"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <EditText android:id="@+id/etCadena"
+        android:hint="Ingrese una cadena"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textMultiLine"
+        android:lines="4"
+        android:gravity="top|start"/>
+
+    <Button android:id="@+id/btnMayusMinus" android:text="Mayúsc/Minúsc" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <Button android:id="@+id/btnContar" android:text="Contar Vocales/Consonantes" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <Button android:id="@+id/btnEliminarVocales" android:text="Eliminar Vocales" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <Button android:id="@+id/btnPalabras" android:text="Número de Palabras" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+    <TextView android:id="@+id/tvResultadoCad"
+        android:text="Resultado..."
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="10dp"/>
+</LinearLayout>

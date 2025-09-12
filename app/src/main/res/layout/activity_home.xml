@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".HomeActivity">
+
+    <Button
+        android:id="@+id/btncadenas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/boton_cadenas"
+        android:textSize="34sp" />
+
+    <Button
+        android:id="@+id/btngeometria"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/boton_geometria"
+        android:textSize="34sp" />
+
+    <Button
+        android:id="@+id/btnvectores"
+        android:layout_width="match_parent"
+        android:layout_height="63dp"
+        android:text="@string/btn_vectores"
+        android:textSize="34sp" />
+
+</LinearLayout>
