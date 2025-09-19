@@ -1,55 +1,90 @@
 package com.example.myapplication;
 
-import android.content.Intent;
+import androidx.appcompat.app.AppCompatActivity;
+
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
-
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import android.widget.EditText;
+import android.widget.Spinner;
+import android.widget.Toast;
 
 public class HomeActivity extends AppCompatActivity {
 
-    Button main, geo,vec;
+    EditText etCantidad;
+    Spinner spConversion;
+    Button btnConvertir, btnLimpiar;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_home);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-        main = (Button) findViewById(R.id.btncadenas);
-        geo = (Button) findViewById(R.id.btngeometria);
-        vec = (Button) findViewById(R.id.btnvectores);
-        main.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent i;
-                i = new Intent(getApplicationContext(),CadenasActivity.class);
-                startActivity(i);
 
-            }
-        });
-        geo.setOnClickListener(new View.OnClickListener() {
+        etCantidad = findViewById(R.id.etCantidad);
+        spConversion = findViewById(R.id.spConversion);
+        btnConvertir = findViewById(R.id.btnConvertir);
+        btnLimpiar = findViewById(R.id.btnLimpiar);
+
+        String[] opciones = {"Dólar a Euro", "Dólar a Peso", "Peso a Dólar", "Euro a Yen"};
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item, opciones);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spConversion.setAdapter(adapter);
+
+        btnConvertir.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i;
-                i = new Intent(getApplicationContext(),GeometryActivity.class);
-                startActivity(i);
+                String valorStr = etCantidad.getText().toString().trim();
+
+                if (valorStr.isEmpty()) {
+                    Toast.makeText(HomeActivity.this, "Ingrese un valor válido", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                double valor;
+                try {
+                    valor = Double.parseDouble(valorStr);
+                } catch (NumberFormatException e) {
+                    Toast.makeText(HomeActivity.this, "Debe ingresar un número", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                String opcion = spConversion.getSelectedItem().toString();
+                double resultado = 0;
+                String monedaDestino = "";
+
+                switch (opcion) {
+                    case "Dólar a Euro":
+                        resultado = valor * 0.92;
+                        monedaDestino = "EUR";
+                        break;
+                    case "Dólar a Peso":
+                        resultado = valor * 4100;
+                        monedaDestino = "COP";
+                        break;
+                    case "Peso a Dólar":
+                        resultado = valor / 4100;
+                        monedaDestino = "USD";
+                        break;
+                    case "Euro a Yen":
+                        resultado = valor * 160.5;
+                        monedaDestino = "JPY";
+                        break;
+                }
+
+                Toast.makeText(HomeActivity.this,
+                        "Resultado: " + resultado + " " + monedaDestino,
+                        Toast.LENGTH_LONG).show();
             }
         });
-        vec.setOnClickListener(new View.OnClickListener() {
+
+        btnLimpiar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i;
-                i = new Intent(getApplicationContext(),VectoresActivity.class);
-                startActivity(i);
+                etCantidad.setText("");
+                spConversion.setSelection(0);
+                Toast.makeText(HomeActivity.this, "Formulario reiniciado", Toast.LENGTH_SHORT).show();
             }
         });
     }

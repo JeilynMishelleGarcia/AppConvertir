@@ -1,32 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".HomeActivity">
+    android:padding="24dp"
+    android:gravity="center_horizontal">
 
-    <Button
-        android:id="@+id/btncadenas"
+    <EditText
+        android:id="@+id/etCantidad"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/boton_cadenas"
-        android:textSize="34sp" />
+        android:hint="Ingrese cantidad"
+        android:inputType="numberDecimal"
+        android:layout_marginBottom="16dp" />
 
-    <Button
-        android:id="@+id/btngeometria"
+    <Spinner
+        android:id="@+id/spConversion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/boton_geometria"
-        android:textSize="34sp" />
+        android:layout_marginBottom="16dp"
+        android:spinnerMode="dropdown" />
 
     <Button
-        android:id="@+id/btnvectores"
+        android:id="@+id/btnConvertir"
         android:layout_width="match_parent"
-        android:layout_height="63dp"
-        android:text="@string/btn_vectores"
-        android:textSize="34sp" />
+        android:layout_height="wrap_content"
+        android:text="Convertir"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnLimpiar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Limpiar" />
 
 </LinearLayout>
